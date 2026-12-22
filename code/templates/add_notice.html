@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}CourseBoard | New Announcement{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+    <section class="form-intro">
+        <a href="{{ url_for('home') }}" class="back-link">← All announcements</a>
+        <span class="eyebrow">PUBLISH</span>
+        <h1>Create an announcement</h1>
+        <p>
+            Write the title and the message. After you publish,
+            the announcement opens on its own page.
+        </p>
+    </section>
+
+    <section class="form-card">
+        <form method="POST" action="{{ url_for('add_notice') }}">
+            <div class="form-group">
+                <label for="title">Announcement title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    value="{{ form.title }}"
+                    placeholder="e.g. Database lecture moved to Thursday"
+                    maxlength="255"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="content">Announcement details</label>
+                <textarea
+                    id="content"
+                    name="content"
+                    placeholder="Write the full announcement here..."
+                    required
+                >{{ form.content }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Publish announcement →</button>
+                <a href="{{ url_for('home') }}" class="back-link">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

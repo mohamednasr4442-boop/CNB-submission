@@ -1,0 +1,52 @@
+# Course Notice Board - Stage 2 (Docker Compose), Member 3
+# Credentials are the shared demo values from .env.example (not for production).
+name: course-notice-board
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: admin123
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Runs only once, when the mysql_data volume is empty
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+    networks:
+      - notice-net
+    healthcheck:
+      # 127.0.0.1 forces TCP: MySQL's temporary first-run server has no TCP,
+      # so the container is not marked healthy before database.sql is imported.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD -e 'SELECT 1 FROM notice_board.announcements LIMIT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+      start_interval: 1s
+    restart: unless-stopped
+
+  web:
+    build: .
+    image: course-notice-board-web:latest
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: admin123
+      DB_NAME: notice_board
+      SECRET_KEY: course-notice-board-dev
+    ports:
+      # Host 5001 -> container 5000 (macOS AirPlay Receiver uses host port 5000)
+      - "${WEB_PORT:-5001}:5000"
+    networks:
+      - notice-net
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  notice-net:
+    driver: bridge
+
+volumes:
+  mysql_data:

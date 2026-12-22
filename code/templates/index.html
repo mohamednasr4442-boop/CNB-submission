@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}CourseBoard | Announcements{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">COURSE NOTICE BOARD</span>
+        <h1>Everything Important,<br>All in One Place.</h1>
+        <p>
+            Instructors publish course announcements here.
+            Students open any notice to read the full message.
+        </p>
+        <a href="{{ url_for('add_notice') }}" class="btn-primary btn-on-dark">
+            <span>+</span> New announcement
+        </a>
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <div class="section-heading">
+            <h2>Latest Announcements</h2>
+            <p>
+                {% if search_query %}
+                    {{ announcements|length }}
+                    {{ 'result' if announcements|length == 1 else 'results' }}
+                    for “{{ search_query }}”.
+                {% elif announcements %}
+                    {{ announcements|length }} published
+                    {{ 'announcement' if announcements|length == 1 else 'announcements' }}.
+                {% else %}
+                    Nothing has been published yet.
+                {% endif %}
+            </p>
+        </div>
+        <a href="{{ url_for('add_notice') }}" class="btn-primary">
+            <span>+</span> Add announcement
+        </a>
+    </div>
+
+    <form class="search-bar" method="GET" action="{{ url_for('home') }}">
+        <input
+            type="search"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Search announcements by title or details..."
+            aria-label="Search announcements"
+        >
+        <button type="submit" class="btn-secondary">Search</button>
+        {% if search_query %}
+            <a href="{{ url_for('home') }}" class="btn-secondary">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if announcements %}
+        <div class="notice-list">
+            {% for notice in announcements %}
+                <a class="notice-card" href="{{ url_for('view_notice', notice_id=notice.id) }}">
+                    <div class="notice-top">
+                        <span class="notice-category">ANNOUNCEMENT</span>
+                        <span class="notice-date">
+                            {{ notice.created_at.strftime('%b %d, %Y · %H:%M') if notice.created_at else '' }}
+                        </span>
+                    </div>
+                    <h3>{{ notice.title }}</h3>
+                    <p class="notice-excerpt">{% if notice.content|length > 180 %}{{ notice.content[:180]|trim }}…{% else %}{{ notice.content|trim }}{% endif %}</p>
+                    <span class="read-link">Open announcement →</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% elif search_query %}
+        <div class="empty-state">
+            <div class="empty-icon">⌕</div>
+            <h3>No matching announcements</h3>
+            <p>No announcements matched “{{ search_query }}”. Try another keyword or show all notices.</p>
+            <a href="{{ url_for('home') }}" class="btn-primary">Show all announcements</a>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">✦</div>
+            <h3>No announcements yet</h3>
+            <p>Publish the first course announcement and it will appear here.</p>
+            <a href="{{ url_for('add_notice') }}" class="btn-primary">Create announcement</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

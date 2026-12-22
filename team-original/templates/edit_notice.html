@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}CourseBoard | Edit Announcement{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+    <section class="form-intro">
+        <a href="{{ url_for('view_notice', notice_id=notice.id) }}" class="back-link">← Back to announcement</a>
+        <span class="eyebrow">UPDATE</span>
+        <h1>Edit announcement</h1>
+        <p>
+            Update the title or message below and save your changes to the database.
+        </p>
+    </section>
+
+    <section class="form-card">
+        <form method="POST" action="{{ url_for('edit_notice', notice_id=notice.id) }}">
+            <div class="form-group">
+                <label for="title">Announcement title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    value="{{ form.title }}"
+                    maxlength="255"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="content">Announcement details</label>
+                <textarea
+                    id="content"
+                    name="content"
+                    required
+                >{{ form.content }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Save changes →</button>
+                <a href="{{ url_for('view_notice', notice_id=notice.id) }}" class="back-link">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

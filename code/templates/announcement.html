@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}CourseBoard | {{ notice.title }}{% endblock %}
+
+{% block content %}
+<article class="announcement-page">
+    <a href="{{ url_for('home') }}" class="back-link">← All announcements</a>
+
+    <header class="announcement-header">
+        <span class="notice-category">ANNOUNCEMENT</span>
+        <h1>{{ notice.title }}</h1>
+        <p class="announcement-meta">
+            Published
+            {% if notice.created_at %}
+                {{ notice.created_at.strftime('%B %d, %Y at %H:%M') }}
+            {% endif %}
+        </p>
+    </header>
+
+    <div class="announcement-body">
+        <p>{{ notice.content }}</p>
+    </div>
+
+    <div class="announcement-actions">
+        <a href="{{ url_for('home') }}" class="btn-secondary">Back to board</a>
+        <a href="{{ url_for('edit_notice', notice_id=notice.id) }}" class="btn-secondary">Edit announcement</a>
+        <form
+            method="POST"
+            action="{{ url_for('remove_notice', notice_id=notice.id) }}"
+            onsubmit="return confirm('Delete this announcement?');"
+            class="inline-form"
+        >
+            <button type="submit" class="btn-danger">Delete</button>
+        </form>
+        <a href="{{ url_for('add_notice') }}" class="btn-primary">New announcement</a>
+    </div>
+</article>
+{% endblock %}

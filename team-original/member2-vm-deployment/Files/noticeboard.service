@@ -1,0 +1,12 @@
+[Unit]
+Description=Course Notice Board (Gunicorn)
+After=network.target mysql.service
+
+[Service]
+User=shytan
+WorkingDirectory=/opt/course-notice-board
+ExecStart=/opt/course-notice-board/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:5000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

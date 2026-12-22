@@ -1,0 +1,15 @@
+Mon 21 Dec 23:15:42 GMT 2026
+startup run 1: 2.02 s
+startup run 2: 1.98 s
+startup run 3: 1.98 s
+request 1: HTTP 200  0.034461 s
+request 2: HTTP 200  0.014355 s
+request 3: HTTP 200  0.025160 s
+request 4: HTTP 200  0.014056 s
+request 5: HTTP 200  0.016571 s
+request 6: HTTP 200  0.013317 s
+request 7: HTTP 200  0.013308 s
+request 8: HTTP 200  0.013835 s
+request 9: HTTP 200  0.017813 s
+request 10: HTTP 200  0.014709 s
+average response: 0.0178 s

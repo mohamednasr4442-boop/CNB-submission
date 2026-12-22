@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CourseBoard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-icon">C</span>
+            CourseBoard
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}is-active{% endif %}">Announcements</a>
+            <a href="{{ url_for('add_notice') }}" class="nav-link {% if request.endpoint == 'add_notice' %}is-active{% endif %}">New announcement</a>
+            <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}is-active{% endif %}">Course &amp; Team</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>CourseBoard · CET 322 Course Notice Board</p>
+        <p class="footer-team">Mohamed Nasr · Ziad Ahmed · Ahmed Abdelaziz · Ahmed Mohamed · Amir Ramy</p>
+    </footer>
+</body>
+</html>

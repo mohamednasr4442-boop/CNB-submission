@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}CourseBoard | Database unavailable{% endblock %}
+
+{% block content %}
+<div class="empty-state">
+    <div class="empty-icon">!</div>
+    <h3>The database is not reachable</h3>
+    <p>
+        Start MySQL, then refresh this page. The app expects the
+        <code>notice_board</code> database from <code>database.sql</code>.
+    </p>
+    <p class="error-detail">{{ error }}</p>
+    <a href="{{ url_for('home') }}" class="btn-primary">Try again</a>
+</div>
+{% endblock %}

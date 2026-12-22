@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}CourseBoard | Course &amp; Team{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+    <div class="hero-content">
+        <span class="eyebrow">CET 322 · INTRODUCTION TO CLOUD COMPUTING</span>
+        <h1>Course Notice Board</h1>
+        <p>
+            Track B (Education) course project: one Flask + MySQL service deployed
+            across Virtual Machine, Docker Containers, Kubernetes, and Hybrid architectures.
+        </p>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">COURSE TRACK</span>
+        <strong class="stat-value">Track B · Education</strong>
+        <p class="stat-note">Faculty of Engineering Technology · SUTech</p>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">PUBLISHED NOTICES</span>
+        <strong class="stat-value">{{ total_notices if total_notices is not none else '—' }}</strong>
+        <p class="stat-note">Stored in MySQL table <code>announcements</code></p>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">DATABASE STATUS</span>
+        <strong class="stat-value {{ 'status-ok' if db_ok else 'status-down' }}">
+            {{ 'Connected' if db_ok else 'Unavailable' }}
+        </strong>
+        <p class="stat-note">Checked live via MySQL connection</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="section-header">
+        <div class="section-heading">
+            <h2>Project Team &amp; Work Division</h2>
+            <p>Five members sharing one application version across four deployment models.</p>
+        </div>
+        <a href="{{ url_for('home') }}" class="btn-secondary">Back to announcements</a>
+    </div>
+
+    <div class="team-grid">
+        {% for member in team_members %}
+            <div class="team-card">
+                <span class="notice-category">{{ member.number }}</span>
+                <h3>{{ member.name }}</h3>
+                <p class="team-role">{{ member.role }}</p>
+                <p class="team-stage">{{ member.stage }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
